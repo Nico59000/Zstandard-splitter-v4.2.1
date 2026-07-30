@@ -1,0 +1,60 @@
+Usage:
+  zstd-splitter.sh -c -s SIZE [-e ENGINE] [-l LEVEL] [-T THREADS] [-i] [-f]
+                [-R DESTINATION] [-O NAME=VALUE] SOURCE
+  zstd-splitter.sh -j [-i] [-m MANIFEST] [-f] PART
+  zstd-splitter.sh -x [-i] [-m MANIFEST] [-d DIRECTORY] [-f] INPUT
+  zstd-splitter.sh -v [-i] [-m MANIFEST] INPUT
+  zstd-splitter.sh -P -i -R DESTINATION [-R DESTINATION ...] [-O NAME=VALUE] INPUT
+  zstd-splitter.sh -G -i -R REMOTE_INPUT [-d DIRECTORY] [-O NAME=VALUE]
+  zstd-splitter.sh -Q MODE [-R DESTINATION] [-O NAME=VALUE]
+  zstd-splitter.sh -Y -i -R REMOTE_SOURCE -R DESTINATION
+                [-R DESTINATION ...] [-O NAME=VALUE]
+  zstd-splitter.sh -E | -h
+
+Actions:
+  -c  create, compress, and split a tar stream
+  -j  join parts and verify the reconstructed archive
+  -x  extract an archive or verified part set
+  -v  verify without extracting
+  -P  push a strict archive set through SSH/SFTP
+  -G  pull and verify a remote archive set
+  -Q  query network, health, portability, inventory, gc, or config
+  -Y  relay a strict part set between SSH hosts
+  -E  list compression engines
+
+Core options:
+  -e ENGINE    compression engine; default: zstd
+  -s SIZE      maximum part size; required with -c
+  -l LEVEL     engine-specific compression level
+  -T THREADS   zstd/xz/lzma workers; default: 0
+  -i            strict SHA-256 manifest processing
+  -m MANIFEST   explicit manifest
+  -d DIRECTORY  extraction or pull destination
+  -f            permit replacement; required for destructive maintenance
+  -R SPEC       [USER@]HOST:/absolute/path
+  -O NAME=VALUE network option; repeatable
+  -F FILE       network option file
+  -p MODE       progress: off, auto, bar, line, or json
+  -u FD         progress descriptor 1-9; default: 2
+  -w SECONDS    progress refresh interval
+  -a MODE       structured errors: off, line, or json
+  -b FD         structured-error descriptor 1-9; default: 2
+  -n            suppress human errors; requires -a line/json
+  -h            display help
+  --            end option processing
+
+Network scope:
+  4.1 optimization plus fan-out, quorum, relay, health, inventory,
+  garbage collection, and JSON Lines audit logging.
+  This .1 release adds macOS/BSD SHA-256, stat, tar, find, route, and
+  ping abstractions without changing FEATURE_LEVEL.
+
+Observer rule:
+  Progress and structured errors never use stdout unless FD 1 is chosen.
+  Closing a dedicated observer descriptor does not abort the operation.
+
+Runtime environment:
+  ZSTD_SPLITTER_PATH    trusted absolute command-search path
+  ZSTD_SPLITTER_TMPDIR  trusted absolute parent for private state
+
+See the installed man page and package docs/INDEX.md for full contracts.

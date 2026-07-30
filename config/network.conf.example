@@ -1,0 +1,26 @@
+# zstd-splitter 4.2.1: accepted network settings
+host-key-policy=strict
+resume=yes
+atomic=yes
+remote-fsync=yes
+retry=3
+retry-delay=3
+retry-backoff=linear
+connect-timeout=15
+server-alive-interval=15
+server-alive-count=3
+bandwidth=0
+# identity=/root/.ssh/backup_ed25519
+# jump=admin@bastion.example.net
+# known-hosts=/etc/ssh/ssh_known_hosts
+profile=safe
+jobs=1
+sftp-buffer=32768
+sftp-requests=64
+control-master=auto
+control-persist=60
+mtu-check=off
+tune=off
+quorum=0
+gc-days=7
+# audit-log=/var/log/zstd-splitter.jsonl

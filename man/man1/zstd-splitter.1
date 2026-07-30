@@ -1,0 +1,125 @@
+.TH ZSTD-SPLITTER 1 "2026-07-28" "zstd-splitter 4.2.1" "User Commands"
+.SH NAME
+zstd-splitter \- tar compression, splitting, integrity, and SSH/SFTP transfer
+.SH SYNOPSIS
+.B zstd-splitter
+-c -s SIZE [options] SOURCE
+.br
+.B zstd-splitter
+-j|-x|-v [options] INPUT
+.br
+.B zstd-splitter
+-P -i -R DESTINATION [network-options] INPUT
+.br
+.B zstd-splitter
+-G -i -R REMOTE_INPUT [network-options]
+.br
+.B zstd-splitter
+-Y -i -R REMOTE_SOURCE -R DESTINATION [network-options]
+.SH DESCRIPTION
+Version 4.2.1 is a POSIX /bin/sh release at feature level 42. It preserves the strict manifest format inherited from 3.0 and publishes local and remote output only after validation.
+.SH ACTIONS AND OPTIONS
+.TP
+.B -c
+Create, compress, and split a tar stream.
+.TP
+.B -j
+Join parts and verify the archive.
+.TP
+.B -x
+Extract a verified archive or part set.
+.TP
+.B -v
+Verify without extraction.
+.TP
+.B -P
+Push through SSH/SFTP.
+.TP
+.B -G
+Pull and verify through SSH/SFTP.
+.TP
+.B -Y
+Relay a strict part set between SSH hosts.
+.TP
+.B -Q MODE
+Query network, health, portability, inventory, gc, or config.
+.TP
+.B -p MODE
+Progress: off, auto, bar, line, or json.
+.TP
+.B -u FD
+Progress descriptor 1-9; default 2.
+.TP
+.B -w SECONDS
+Progress refresh interval.
+.TP
+.B -a MODE
+Structured errors: off, line, or json.
+.TP
+.B -b FD
+Structured-error descriptor 1-9; default 2.
+.TP
+.B -n
+Suppress human errors; requires structured events.
+.TP
+.B -E
+List compression engines.
+.TP
+.B -i
+Enable strict SHA-256 processing.
+.TP
+.B -m MANIFEST
+Use an explicit manifest.
+.TP
+.B -d DIRECTORY
+Set extraction or pull destination.
+.TP
+.B -f
+Permit replacement or destructive maintenance.
+.TP
+.B -R SPEC
+Set [user@]host:/absolute/path.
+.TP
+.B -O NAME=VALUE
+Set a network option; repeatable.
+.TP
+.B -F FILE
+Read network options from a file.
+.TP
+.B -h
+Display help.
+.SH NETWORK MODEL
+Multiple destinations, quorum, relay, health, inventory, garbage collection, and JSON Lines audit logging extend the 4.1 transaction model. Relay is coordinator-mediated, not an autonomous multi-hop route.
+.PP
+Detailed NAME=VALUE settings are documented in docs/NETWORK-OPTIONS.md in the source package.
+.SH OBSERVER CHANNELS
+Progress and structured errors are opt-in and newline-delimited in line or JSON mode. They do not use standard output unless descriptor 1 is explicitly selected. Closing a dedicated observer descriptor does not change the operation result.
+.SH STRICT INTEGRITY
+Strict mode records and validates the canonical source inventory, whole compressed archive, each split part, and restored content. SHA-256 provides integrity, not origin authentication.
+.SH PORTABILITY
+This .1 maintenance release selects SHA-256 from sha256sum, shasum -a 256, sha256 -q, or openssl dgst -sha256; it also abstracts GNU and BSD/macOS stat, tar, find, route, and ping forms as applicable.
+.SH SECURITY
+Host-key checking defaults to strict. Temporary state is private. Archive extraction and publication are transactional. Protect SSH keys, known_hosts, manifests, parent directories, and resource limits. See docs/RUNTIME-SECURITY.md.
+.SH DOCUMENTATION
+README.md is the entry point. docs/INDEX.md routes to exact protocol, security, architecture, portability, and test documents. Code comments follow EIGIIB and state rationale rather than line-by-line mechanics.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Operational, integrity, file, or network failure.
+.TP
+.B 2
+Usage, configuration, or feature-gate error.
+.TP
+.B 128+N
+Termination by signal N.
+.SH FILES
+.I /usr/local/bin/zstd-splitter
+.br
+.I /usr/local/share/man/man1/zstd-splitter.1.gz
+.SH SEE ALSO
+.BR ssh (1),
+.BR sftp (1),
+.BR tar (1)
