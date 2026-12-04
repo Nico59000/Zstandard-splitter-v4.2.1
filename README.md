@@ -107,4 +107,4 @@ Mocked SSH/SFTP tests validate deterministic transactions; they do not claim
 coverage of every physical operating system or network.
 
 ## Tiers Security Survey 
-A warning is thrown by sed command usage dependency about \n , that is probably not alarming , but to obtain that warning at a certain moment that can mean sed command try to elevate above the grants permitted by the designed posix env secure lock . If someone can check the sed source code to be certain there is no such illegimitate elevation , that can be useful for everyone ... 
+A warning is thrown by sed command usage dependency about \n , that is probably not alarming , but to obtain that warning at a certain moment that can mean sed command try to elevate above the grants permitted by the designed posix env secure lock . If someone can check the sed source code to be certain there is no such illegimitate elevation , that can be useful for everyone ... By design Zstd-splitter does not permit such elevation , that can be the reason of the warning thrown .
